@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "PROMPT Highlighter + Auto Request",
+  "version": "1.0",
+  "description": "Highlights PROMPT fields in ChatGPT replies and can auto-request structured PROMPT JSON when missing.",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chat.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
